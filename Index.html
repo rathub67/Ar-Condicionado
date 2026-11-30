@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Instalação e manutenção de ar-condicionado | Nome da Empresa</title>
+<meta name="description" content="Instalação, manutenção preventiva, limpeza e reparo de ar-condicionado split. Peça seu orçamento pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fff;--ink:#0f2c36;--frost:#e8f4f7;--sea:#0d6e8a;--deep:#08485c;--heat:#e8590c;--wa:#17803d;--wa-h:#126a32;
+  --line:#c6dde4;--card:#fff;--hot:#ffd9bf;--cold:#dff1f6;--note:#fff4ec;--hdr:rgba(255,255,255,.92);--onbtn:#fff;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0a1a21;--ink:#e6f2f5;--frost:#0f2630;--sea:#5cc4e0;--deep:#9ad9ec;--heat:#ff8a4c;--wa:#1f9a4c;--wa-h:#27b25b;
+  --line:#21424e;--card:#12303b;--hot:#4a2a1a;--cold:#0f3340;--note:#2a1c14;--hdr:rgba(10,26,33,.92)}}
+:root[data-theme="dark"]{
+  --bg:#0a1a21;--ink:#e6f2f5;--frost:#0f2630;--sea:#5cc4e0;--deep:#9ad9ec;--heat:#ff8a4c;--wa:#1f9a4c;--wa-h:#27b25b;
+  --line:#21424e;--card:#12303b;--hot:#4a2a1a;--cold:#0f3340;--note:#2a1c14;--hdr:rgba(10,26,33,.92)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+body{font-family:"Public Sans",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px}
+h1,h2,h3{font-family:"Bricolage Grotesque","Public Sans",sans-serif;line-height:1.08;letter-spacing:-.02em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--heat);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--hdr);z-index:30}
+
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--hdr);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s,box-shadow .2s}
+header.on{border-color:var(--line);box-shadow:0 6px 24px rgba(8,72,92,.12)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.15rem;text-decoration:none;color:var(--deep)}
+nav ul{display:flex;gap:6px;list-style:none}
+nav a{display:block;padding:8px 12px;border-radius:999px;text-decoration:none;font-weight:500;font-size:.95rem;transition:background .2s,color .2s}
+nav a:hover{color:var(--sea)}
+nav a.act{background:var(--frost);color:var(--sea)}
+.tools{display:flex;gap:10px;align-items:center}
+.ico{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-size:1.1rem}
+.ico:hover{border-color:var(--sea)}
+.menu{display:none}
+.btn{display:inline-block;padding:13px 22px;border-radius:10px;font:inherit;font-weight:600;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s,background .2s,box-shadow .2s}
+.btn:active{transform:scale(.97)}
+.btn-wa{background:var(--wa);color:var(--onbtn)}
+.btn-wa:hover{background:var(--wa-h);box-shadow:0 8px 20px rgba(23,128,61,.3)}
+.btn-line{border-color:var(--deep);color:var(--deep);background:transparent}
+.btn-line:hover{background:var(--deep);color:var(--bg)}
+
+/* hero: a temperatura muda o clima da página */
+.hero{--k:0;padding:56px 0 72px;background:color-mix(in srgb,var(--cold) calc(var(--k)*100%),var(--hot));transition:background .25s;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(2.2rem,5vw,3.7rem);font-weight:800;color:var(--deep);min-height:2.2em}
+.hero p.lead{margin:18px 0 26px;font-size:1.12rem;max-width:34em}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.dial{margin-top:34px;max-width:440px;background:var(--card);border-radius:16px;padding:18px 20px;border:2px solid var(--deep)}
+.dial-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.dial-top span{font-weight:600;font-size:.95rem}
+.temp{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:2.6rem;color:var(--heat);line-height:1;transition:color .25s}
+.hero.cool .temp{color:var(--sea)}
+#temp{-webkit-appearance:none;appearance:none;width:100%;height:10px;border-radius:99px;margin:14px 0 6px;background:linear-gradient(90deg,#3aa6c4,#f2c14e,var(--heat));cursor:pointer}
+#temp::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;border:4px solid var(--deep);box-shadow:0 2px 8px rgba(0,0,0,.3)}
+#temp::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid var(--deep)}
+.dial small{display:block;font-size:.88rem;min-height:1.4em}
+
+/* calculadora */
+.calc{background:var(--card);border:2px solid var(--deep);border-radius:16px;padding:24px;box-shadow:10px 10px 0 var(--deep)}
+.calc h2{font-size:1.4rem;margin-bottom:4px;color:var(--deep)}
+.calc .sub{font-size:.92rem;margin-bottom:12px}
+.calc label,form label{display:block;font-weight:600;font-size:.92rem;margin-top:12px}
+.calc input,.calc select,form input,form select,form textarea{width:100%;padding:11px 12px;margin-top:4px;border:1.5px solid var(--line);border-radius:8px;font:inherit;background:var(--bg);color:var(--ink);transition:border-color .2s,box-shadow .2s}
+.calc input:focus,.calc select:focus,form input:focus,form select:focus,form textarea:focus{border-color:var(--sea);box-shadow:0 0 0 3px rgba(13,110,138,.2);outline:none}
+.calc .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.result{margin-top:18px;padding:16px;background:var(--frost);border-radius:12px}
+.result strong{font-family:"Bricolage Grotesque",sans-serif;font-size:2.1rem;color:var(--sea);display:block;line-height:1.1}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips i{font-style:normal;font-size:.78rem;padding:3px 9px;border-radius:99px;border:1px solid var(--line);transition:all .25s}
+.chips i.on{background:var(--sea);border-color:var(--sea);color:var(--bg);font-weight:600;transform:scale(1.08)}
+.result small{display:block;margin-top:10px;font-size:.84rem}
+
+/* seções */
+section{padding:76px 0}
+section h2{font-size:clamp(1.8rem,3.6vw,2.5rem);color:var(--deep);margin-bottom:12px}
+.intro{max-width:38em;margin-bottom:36px}
+.alt{background:var(--frost)}
+.services{list-style:none;border-top:2px solid var(--deep)}
+.services li{display:grid;grid-template-columns:56px 240px 1fr;gap:20px;align-items:start;padding:24px 14px;border-bottom:1px solid var(--line);transition:background .25s,padding-left .25s}
+.services li:hover{background:var(--frost);padding-left:24px}
+.services .em{font-size:1.9rem;line-height:1}
+.services h3{font-size:1.25rem}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.steps{list-style:none;counter-reset:s;position:relative}
+.steps::before{content:"";position:absolute;left:17px;top:8px;bottom:30px;width:2px;background:var(--line)}
+.steps li{counter-increment:s;position:relative;padding:0 0 24px 54px;opacity:.45;transition:opacity .5s}
+.steps li.in{opacity:1}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--deep);color:var(--bg);display:grid;place-items:center;font-weight:700}
+.steps b{display:block}
+.freq{width:100%;border-collapse:collapse}
+.freq th,.freq td{text-align:left;padding:15px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.freq th{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;width:34%}
+.note{margin-top:18px;padding:14px 16px;border-left:4px solid var(--heat);background:var(--note);font-size:.95rem;border-radius:0 8px 8px 0}
+
+/* faq */
+.faq{max-width:760px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:18px 36px 18px 0;font-weight:600;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:14px;font-size:1.6rem;color:var(--sea);transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 18px;max-width:40em}
+
+/* contato */
+.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+form textarea{min-height:100px;resize:vertical}
+form .btn{margin-top:18px;width:100%}
+.info p{margin-bottom:10px}
+footer{background:var(--deep);color:var(--bg);padding:28px 0;font-size:.9rem}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:15;background:var(--wa);color:#fff;border-radius:99px;padding:14px 20px;font-weight:600;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.3);transform:translateY(120px);transition:transform .35s}
+.fab.on{transform:none}
+.fab:hover{background:var(--wa-h)}
+
+@media (max-width:860px){
+  .menu{display:inline-block}
+  nav{display:none;position:absolute;left:0;right:0;top:64px;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 20px 16px}
+  nav.open{display:block}
+  nav ul{flex-direction:column}
+  .tools .btn{display:none}
+  .hero .wrap,.split,.contact .wrap{grid-template-columns:1fr;gap:32px}
+  .services li{grid-template-columns:44px 1fr;gap:4px 14px}
+  .services li p{grid-column:2}
+  .calc{box-shadow:6px 6px 0 var(--deep)}
+  section{padding:54px 0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap bar">
+    <a class="logo" href="#inicio">Nome da Empresa</a>
+    <nav id="nav" aria-label="Principal">
+      <ul>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#instalacao">Instalação</a></li>
+        <li><a href="#manutencao">Manutenção</a></li>
+        <li><a href="#duvidas">Dúvidas</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+    <div class="tools">
+      <button class="ico" id="tema" aria-label="Alternar tema claro e escuro">◐</button>
+      <a class="btn btn-wa" href="#contato">Pedir orçamento</a>
+      <button class="ico menu" id="menu" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="inicio">
+  <div class="hero" id="hero">
+    <div class="wrap">
+      <div>
+        <h1 id="h1">Ar-condicionado instalado certo e funcionando o ano todo.</h1>
+        <p class="lead">Instalamos, fazemos a manutenção e consertamos aparelhos split de todas as marcas, em residências e comércios. Atendimento com hora marcada e garantia por escrito.</p>
+        <div class="cta">
+          <a class="btn btn-wa" href="#contato">Pedir orçamento pelo WhatsApp</a>
+          <a class="btn btn-line" href="#btu">Calcular os BTUs</a>
+        </div>
+        <div class="dial">
+          <div class="dial-top"><span>Arraste e sinta a diferença</span><div class="temp" id="tv">34°C</div></div>
+          <input id="temp" type="range" min="18" max="36" value="34" aria-label="Temperatura do ambiente">
+          <small id="tmsg"></small>
+        </div>
+      </div>
+
+      <div class="calc" id="btu">
+        <h2>Qual aparelho eu preciso?</h2>
+        <p class="sub">Informe os dados do ambiente e veja a capacidade indicada.</p>
+        <label for="area">Área do ambiente (m²)</label>
+        <input id="area" type="number" min="1" max="200" value="15" inputmode="decimal">
+        <div class="row">
+          <div><label for="pessoas">Pessoas</label><input id="pessoas" type="number" min="1" max="50" value="2" inputmode="numeric"></div>
+          <div><label for="equip">Equipamentos ligados</label><input id="equip" type="number" min="0" max="30" value="1" inputmode="numeric"></div>
+        </div>
+        <label for="sol">Sol no ambiente</label>
+        <select id="sol">
+          <option value="600">Pouco sol ou só de manhã</option>
+          <option value="800">Sol forte à tarde</option>
+        </select>
+        <div class="result" aria-live="polite">
+          <strong id="btuOut">9.000 BTU/h</strong>
+          <div class="chips" id="chips" aria-hidden="true"></div>
+          <small id="btuTxt"></small>
+          <a class="btn btn-wa" id="btuWa" href="#contato" style="margin-top:12px;padding:10px 16px;font-size:.92rem">Orçar este aparelho</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="servicos">
+    <div class="wrap">
+      <h2>O que a gente faz</h2>
+      <p class="intro">Do aparelho novo ao que parou de gelar. Em todos os serviços você recebe o valor antes de a gente começar.</p>
+      <ul class="services">
+        <li><span class="em" aria-hidden="true">🔧</span><h3>Instalação de split</h3><p>Instalação completa com suporte, tubulação de cobre, dreno e ligação elétrica, seguindo as normas e as medidas do fabricante.</p></li>
+        <li><span class="em" aria-hidden="true">📋</span><h3>Manutenção preventiva</h3><p>Revisão de filtros, serpentinas, dreno, parte elétrica e pressão do gás, para o aparelho gelar mais gastando menos energia.</p></li>
+        <li><span class="em" aria-hidden="true">🌬️</span><h3>Limpeza e higienização</h3><p>Limpeza completa das unidades interna e externa, que ajuda a eliminar mau cheiro, mofo e poeira no ar que você respira.</p></li>
+        <li><span class="em" aria-hidden="true">⚙️</span><h3>Reparo e recarga de gás</h3><p>Diagnóstico de vazamento, troca de placa, capacitor e sensor, e recarga de gás só depois de encontrar e corrigir a causa.</p></li>
+        <li><span class="em" aria-hidden="true">🔄</span><h3>Remoção e troca</h3><p>Retiramos o aparelho antigo e instalamos o novo na mesma visita, aproveitando a infraestrutura quando ela está em boas condições.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="instalacao" class="alt">
+    <div class="wrap split">
+      <div>
+        <h2>Como funciona a instalação</h2>
+        <p class="intro">Um passo a passo simples, sem surpresa no valor final.</p>
+        <p class="note">Instalação mal feita causa vazamento de gás, barulho e consumo alto. Por isso medimos tudo antes de abrir qualquer furo.</p>
+      </div>
+      <ol class="steps">
+        <li><b>Você pede o orçamento</b>Chame pelo WhatsApp com fotos do local onde o aparelho vai ficar.</li>
+        <li><b>Visita ou avaliação por foto</b>Conferimos distância entre as unidades, tomada, disjuntor e saída do dreno.</li>
+        <li><b>Orçamento fechado</b>Você recebe o valor por escrito, com materiais e mão de obra separados.</li>
+        <li><b>Instalação</b>Fixação, tubulação, vácuo no sistema, ligação elétrica e teste de funcionamento.</li>
+        <li><b>Entrega e garantia</b>Mostramos o uso do controle, deixamos a área limpa e entregamos o termo de garantia.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="manutencao">
+    <div class="wrap">
+      <h2>Quando fazer a manutenção</h2>
+      <p class="intro">Aparelho sem revisão perde rendimento e pode quebrar justamente nos dias de mais calor.</p>
+      <table class="freq"><tbody>
+        <tr><th>Limpeza dos filtros</th><td>A cada 15 a 30 dias. É a única etapa que você mesmo pode fazer, com água e sabão neutro.</td></tr>
+        <tr><th>Manutenção preventiva</th><td>A cada 6 meses em comércios e a cada 12 meses em residências.</td></tr>
+        <tr><th>Higienização completa</th><td>Uma vez por ano, ou antes se aparecer mau cheiro ou ar com cheiro de mofo.</td></tr>
+        <tr><th>Chame um técnico quando</th><td>Pingar água dentro de casa, gelar pouco, fazer barulho estranho, desarmar o disjuntor ou o gelo se formar no aparelho.</td></tr>
+      </tbody></table>
+      <p class="note">Para empresas, oferecemos contrato de manutenção periódica com visitas programadas e relatório de cada serviço.</p>
+    </div>
+  </section>
+
+  <section id="duvidas" class="alt">
+    <div class="wrap">
+      <h2>Dúvidas comuns</h2>
+      <div class="faq">
+        <details><summary>Quanto tempo leva a instalação?</summary><p>Um split comum fica pronto em 3 a 5 horas. Instalações com infraestrutura nova podem levar o dia todo, e avisamos isso no orçamento.</p></details>
+        <details><summary>Vocês atendem todas as marcas?</summary><p>Sim. Instalamos e consertamos as principais marcas de split do mercado.</p></details>
+        <details><summary>O orçamento tem custo?</summary><p>Não. Você recebe o valor por escrito antes de qualquer serviço começar.</p></details>
+        <details><summary>Meu aparelho pinga água. O que fazer?</summary><p>Desligue o aparelho e chame um técnico. Normalmente é dreno entupido ou filtro sujo, e a limpeza resolve.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato" class="contact">
+    <div class="wrap">
+      <div class="info">
+        <h2>Peça seu orçamento</h2>
+        <p>Preencha ao lado e o WhatsApp abre com a mensagem pronta. Respondemos no mesmo dia útil.</p>
+        <p><b>WhatsApp:</b> (00) 00000-0000</p>
+        <p><b>Atendimento:</b> segunda a sábado, das 8h às 18h</p>
+        <p><b>Região atendida:</b> sua cidade e arredores</p>
+      </div>
+      <form id="form">
+        <label for="nome">Seu nome</label>
+        <input id="nome" required autocomplete="name">
+        <label for="serv">Serviço</label>
+        <select id="serv">
+          <option>Instalação</option><option>Manutenção preventiva</option><option>Limpeza e higienização</option><option>Reparo ou recarga de gás</option><option>Outro</option>
+        </select>
+        <label for="msg">Conte o que você precisa</label>
+        <textarea id="msg" placeholder="Ex.: 2 aparelhos de 12.000 BTU para sala e quarto"></textarea>
+        <button class="btn btn-wa" type="submit">Enviar pelo WhatsApp</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© <span id="ano"></span> Nome da Empresa. Instalação e manutenção de ar-condicionado.</div></footer>
+<a class="fab" id="fab" href="#contato">Orçamento no WhatsApp</a>
+
+<script>
+// Troque pelo número real, com 55 + DDD + número, só dígitos
+const WHATSAPP = "5500000000000";
+const $ = id => document.getElementById(id);
+$("ano").textContent = new Date().getFullYear();
+
+// Tema claro/escuro
+$("tema").addEventListener("click", () => {
+  const r = document.documentElement;
+  const dark = r.dataset.theme ? r.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  r.dataset.theme = dark ? "light" : "dark";
+});
+
+// Menu mobile
+$("menu").addEventListener("click", () => {
+  const o = $("nav").classList.toggle("open");
+  $("menu").setAttribute("aria-expanded", o);
+});
+$("nav").addEventListener("click", e => { if (e.target.tagName === "A") $("nav").classList.remove("open"); });
+
+// Termostato do hero: o clima da página muda com a temperatura
+const msgs = [
+  [30, "Suor, ventilador e sono ruim. Dá para mudar isso."],
+  [26, "Já melhorou, mas ainda dá para ficar mais confortável."],
+  [23, "Quase lá. Esse é o ponto de conforto da maioria."],
+  [0,  "Agora sim: ar fresco, silêncio e conta de luz sob controle."]
+];
+const titulos = ["Calor demais para trabalhar ou dormir?", "Ar-condicionado instalado certo e funcionando o ano todo."];
+function clima(){
+  const t = +$("temp").value, k = (36 - t) / 18;
+  const h = $("hero");
+  h.style.setProperty("--k", k.toFixed(2));
+  h.classList.toggle("cool", t <= 26);
+  $("tv").textContent = t + "°C";
+  $("tmsg").textContent = msgs.find(m => t >= m[0])[1];
+  $("h1").textContent = t >= 31 ? titulos[0] : titulos[1];
+}
+$("temp").addEventListener("input", clima);
+clima();
+
+// Calculadora de BTUs
+const tamanhos = [7000, 9000, 12000, 18000, 24000, 30000, 36000, 48000, 60000];
+$("chips").innerHTML = tamanhos.map(t => "<i>" + (t / 1000) + "k</i>").join("");
+let atual = 0, anim;
+function contar(para){
+  cancelAnimationFrame(anim);
+  const de = atual, ini = performance.now();
+  const passo = agora => {
+    const p = Math.min(1, (agora - ini) / 400);
+    atual = Math.round(de + (para - de) * (1 - Math.pow(1 - p, 3)));
+    $("btuOut").textContent = atual.toLocaleString("pt-BR") + " BTU/h";
+    if (p < 1) anim = requestAnimationFrame(passo);
+  };
+  anim = requestAnimationFrame(passo);
+}
+function calcular(){
+  const area = Math.max(1, parseFloat($("area").value) || 0);
+  const pessoas = Math.max(1, parseInt($("pessoas").value) || 1);
+  const equip = Math.max(0, parseInt($("equip").value) || 0);
+  const total = area * parseInt($("sol").value) + (pessoas - 1) * 600 + equip * 600;
+  const idx = Math.max(0, tamanhos.findIndex(t => t >= total));
+  const i = tamanhos.findIndex(t => t >= total) === -1 ? tamanhos.length - 1 : idx;
+  contar(tamanhos[i]);
+  [...$("chips").children].forEach((c, n) => c.classList.toggle("on", n === i));
+  $("btuTxt").textContent = "Cálculo estimado: " + Math.round(total).toLocaleString("pt-BR") + " BTU/h. A medida exata é confirmada na visita técnica.";
+  $("btuWa").dataset.btu = tamanhos[i].toLocaleString("pt-BR");
+}
+["area","pessoas","equip","sol"].forEach(id => $(id).addEventListener("input", calcular));
+calcular();
+$("btuWa").addEventListener("click", () => {
+  $("serv").value = "Instalação";
+  $("msg").value = "Aparelho de " + $("btuWa").dataset.btu + " BTU/h para ambiente de " + $("area").value + " m².";
+});
+
+// Cabeçalho, botão flutuante e seção ativa
+const links = [...document.querySelectorAll("nav a")];
+const secs = links.map(a => document.querySelector(a.getAttribute("href")));
+addEventListener("scroll", () => {
+  $("top").classList.toggle("on", scrollY > 10);
+  $("fab").classList.toggle("on", scrollY > 500 && scrollY < $("contato").offsetTop - 300);
+  const y = scrollY + 120;
+  secs.forEach((s, i) => links[i].classList.toggle("act", y >= s.offsetTop && y < s.offsetTop + s.offsetHeight));
+}, { passive: true });
+
+// Passos acendem ao entrar na tela
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add("in")), { threshold: .6 });
+document.querySelectorAll(".steps li").forEach(li => io.observe(li));
+
+// Formulário abre o WhatsApp com a mensagem pronta
+$("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const texto = "Olá! Meu nome é " + $("nome").value + ". Preciso de: " + $("serv").value + "." + ($("msg").value ? " " + $("msg").value : "");
+  window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(texto), "_blank", "noopener");
+});
+</script>
+</body>
+</html>
